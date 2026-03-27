@@ -18,7 +18,7 @@ def touche_appuyer(touche):
    elif touche == 'RESET':
        reset_calculatrice()
     
-
+    
 # rafraichir écran 
 def update_ecran(value=False): 
     if value: 
