@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <title>Calculatrice LariSTORE</title>
-    <style>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <!-- <style>
       body {
         font-family: Arial;
         background: #bdb8b8;
@@ -55,7 +60,7 @@
         background: #222;
         padding: 20 px;
       }
-    </style>
+    </style> -->
   </head>
   <body>
     <div class="card">
@@ -89,7 +94,7 @@
       </div>
     </div>
 
-    <script>
+    <!-- <script>
       let screen = document.getElementById("screen");
       let current = "";
 
@@ -126,6 +131,7 @@
         current = current.slice(0, -1);
         screen.textContent = current || "0";
       }
-    </script>
+    </script> -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>
