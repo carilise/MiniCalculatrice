@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculatrice LariSTORE</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #bdb8b8;
+        color: #fff;
+        text-align: center;
+      }
+      .calculator {
+        width: 330px;
+        margin: 50px auto;
+      }
+      #screen {
+        background: #000;
+        color: #0f0;
+        font-size: 32px;
+        padding: 20px;
+        text-align: right;
+      }
+      .buttons {
+        display: grid;
+        grid-auto-flow: column; /* ⚡ force le remplissage par colonnes */
+        grid-template-rows: repeat(5, 75px);
+        grid-template-columns: repeat(4, 75px); /* 4 colonnes */
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      button {
+        font-size: 20px;
+        padding: 20px;
+        background: #444;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      button:active {
+        background: #666;
+      }
+
+      .zero {
+        grid-row: span 2;
+      }
+      .card {
+        border: #fff solid 2px;
+        width: 500px;
+        flex: auto;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        background: #222;
+        padding: 20 px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Calculatrice Larissa</h1>
+      <div class="calculator">
+        <div id="screen">0</div>
+        <div class="buttons">
+          <button onclick="reset()">CE</button>
+          <button onclick="press('7')">7</button>
+          <button onclick="press('4')">4</button>
+          <button onclick="press('1')">1</button>
+          <button onclick="press('%')">%</button>
+
+          <button onclick="press('/')">÷</button>
+          <button onclick="press('8')">8</button>
+          <button onclick="press('8')">5</button>
+          <button onclick="press('8')">2</button>
+          <button onclick="press('8')">0</button>
+
+          <button onclick="press('*')">×</button>
+          <button onclick="press('8')">9</button>
+          <button onclick="press('8')">6</button>
+          <button onclick="press('8')">3</button>
+          <button onclick="press('.')">.</button>
+
+          <button onclick="supp()">Supp</button>
+          <button onclick="press('-')">-</button>
+          <button onclick="press('+')">+</button>
+          <button class="zero" onclick="calculate()">=</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let screen = document.getElementById("screen");
+      let current = "";
+
+      function press(val) {
+        current += val;
+        screen.textContent = current;
+      }
+
+      function calculate() {
+        try {
+          let result = eval(current);
+          screen.textContent = result;
+          current = result.toString();
+        } catch {
+          screen.textContent = "Erreur";
+          current = "";
+        }
+      }
+
+      function reset() {
+        current = "";
+        screen.textContent = "0";
+      }
+      function press(val) {
+        if (val === "%") {
+          current = (parseFloat(current) / 100).toString();
+          screen.textContent = current;
+        } else {
+          current += val;
+          screen.textContent = current;
+        }
+      }
+      function supp() {
+        current = current.slice(0, -1);
+        screen.textContent = current || "0";
+      }
+    </script>
+  </body>
+</html>
